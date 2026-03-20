@@ -1,0 +1,48 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: saas-platform
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/saas_platform_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.saas.platform.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# SaaS平台配置
+saas:
+  client-id: ${SAAS_CLIENT_ID:123456}
+  client-key: ${SAAS_CLIENT_KEY:72ff7f4e-9b2e-4b33-8232-07cb0d08bbf3}
+  secret: ${SAAS_SECRET:1234567890abcdef1234567890abcdef}
+  iv: ${SAAS_IV:1234567890abcdef}
+  token-expire: 6
+  refresh-token-expire: 90
+  retry-times: 3
+  retry-interval: 60
+
+# 日志配置
+logging:
+  level:
+    com.saas.platform: DEBUG
+    org.springframework.web: INFO
